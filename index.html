@@ -943,6 +943,55 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 #pipeline .px2-top>p,#features .ix-head p{font:400 17px/1.6 Inter,sans-serif!important;color:rgba(36,29,20,.66)!important}
 #pipeline .hf-eyebrow{text-align:left}
 #ace .ac4-msgs{scrollbar-width:none;-ms-overflow-style:none}#ace .ac4-msgs::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* ── Demo trial nudge ── */
+#gd-stage{position:relative}
+.gd-nudge{position:fixed;left:50%;top:50%;z-index:9999;width:400px;max-width:calc(100vw - 32px);background:#fff;border:1px solid #e8e5dc;border-radius:22px;padding:30px 28px 26px;text-align:center;box-shadow:0 30px 80px rgba(14,71,59,.28);font-family:Inter,sans-serif;opacity:0;transform:translate(-50%,-46%) scale(.96);pointer-events:none;transition:opacity .35s,transform .35s}
+.gd-nudge.show{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.gd-nudge-bg{position:fixed;inset:0;z-index:9998;background:rgba(36,29,20,.28);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s}
+.gd-nudge-bg.show{opacity:1;pointer-events:auto}
+.gd-nudge b{display:block;font:500 26px/1.15 Newsreader,Georgia,serif;color:#241d14;margin-bottom:10px}
+.gd-nudge p{margin:0 0 22px;font:400 15px/1.55 Inter,sans-serif;color:rgba(36,29,20,.65)}
+.gd-nudge a{display:block;text-align:center;background:#1d9e75;color:#fff;text-decoration:none;font:600 15px Inter,sans-serif;padding:14px;border-radius:12px;transition:background .2s}
+.gd-nudge a:hover{background:#17896a}
+.gd-nudge button{position:absolute;top:10px;right:14px;border:0;background:none;font-size:24px;line-height:1;color:rgba(36,29,20,.4);cursor:pointer}
+
+/* ── Ticker: no gray shadows ── */
+.ticker{background:#f1ede2!important;border-top:1px solid #e6e0d0!important;border-bottom:1px solid #e6e0d0!important}
+.ticker::before{background:linear-gradient(90deg,#f1ede2,rgba(241,237,226,0))!important}
+.ticker::after{background:linear-gradient(-90deg,#f1ede2,rgba(241,237,226,0))!important}
+/* ── Dashboard backdrop: stronger green ── */
+.gd-stage{background:radial-gradient(ellipse at 12% 0%,rgba(29,158,117,.38),transparent 58%),radial-gradient(ellipse at 92% 10%,rgba(29,158,117,.22),transparent 50%),linear-gradient(180deg,#d7ece1 0%,#b7dcc9 55%,#8fcbb0 100%)!important}
+
+/* ── Hero rotating headline ── */
+#hero-style-1 .hero-inner h1 .rot{display:block;position:relative;height:1.12em;overflow:hidden}
+#hero-style-1 .hero-inner h1 .rot-w{position:absolute;left:0;right:0;top:0;white-space:nowrap;opacity:0;transform:translateY(60%);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+#hero-style-1 .hero-inner h1 .rot-w.on{opacity:1;transform:none}
+#hero-style-1 .hero-inner h1 .rot-w.out{opacity:0;transform:translateY(-60%)}
+#hero-style-1 .hero-inner h1 .rot-l2{display:block}
+@media(max-width:700px){#hero-style-1 .hero-inner h1 .rot-w{white-space:normal}#hero-style-1 .hero-inner h1 .rot{height:2.2em}#hero-style-1 .hero-inner h1{font-size:clamp(34px,9.5vw,48px)!important}}
+
+/* ── Soft mint bands instead of solid teal ── */
+#proof{background:linear-gradient(180deg,#eaf5ef 0%,#d9eee3 100%)!important;color:#241d14}
+#proof blockquote{color:#241d14!important}
+#proof cite{color:rgba(36,29,20,.6)!important}
+#proof .px-stats{border-top-color:rgba(29,158,117,.25)!important}
+#proof .px-stats div+div{border-left-color:rgba(29,158,117,.25)!important}
+#proof .px-stats b{color:#1d9e75!important}
+#proof .px-stats span{color:rgba(36,29,20,.7)!important}
+@media(max-width:760px){#proof .px-stats div+div{border-top-color:rgba(29,158,117,.25)!important}}
+#final-cta{background:linear-gradient(180deg,#d9eee3 0%,#eaf5ef 100%)!important}
+#final-cta h2{color:#241d14!important;font-weight:500!important}
+#final-cta p{color:rgba(36,29,20,.7)!important}
+#final-cta .btn-cta-w{background:#1d9e75!important;color:#fff!important;border:0!important}
+#final-cta .btn-cta-w:hover{background:#17896a!important}
+#final-cta .btn-cta-o{background:#fff!important;color:#241d14!important;border:1px solid #cfd8d2!important}
+
+/* ── Dashboard: shadow-driven, no solid backdrop ── */
+.gd-stage{background:none!important;border-radius:0!important;padding-bottom:44px!important;isolation:isolate}
+.gd-stage::before{content:"";position:absolute;left:6%;right:6%;top:14%;bottom:2%;z-index:-1;background:radial-gradient(ellipse at 50% 55%,rgba(29,158,117,.28),rgba(29,158,117,.10) 45%,transparent 72%);filter:blur(46px);pointer-events:none}
+#gd.gd-card{border-radius:16px;box-shadow:0 2px 4px rgba(14,71,59,.06),0 12px 24px rgba(14,71,59,.10),0 40px 80px rgba(14,71,59,.16),0 80px 140px rgba(29,158,117,.16)!important}
+.gd-foot{margin-top:28px!important;color:rgba(36,29,20,.55)!important}
 /* ── Light-only surfaces ─────────────────────────────────────────────── */
 html{scrollbar-color:rgba(29,158,117,.45) #f6f2e8!important}
 ::-webkit-scrollbar-track{background:#f6f2e8!important}
@@ -1136,7 +1185,7 @@ footer{background:#f6f2e8!important;border-top:1px solid rgba(36,29,20,.08)!impo
 <section class="hero" id="hero-style-1">
   <div class="hero-inner">
     <div>
-      <h1>Custom software that <em>amplifies your sales.</em></h1>
+      <h1 aria-label="Software shaped for you that amplifies your sales."><span class="rot" id="hero-rot" aria-hidden="true"><span class="rot-w on">Software shaped for you</span></span> <span class="rot-l2" aria-hidden="true">that <em>amplifies your sales.</em></span></h1>
       <p class="hero-sub">Goals.com is a custom sales amplification platform. We build it around the way your business sells, so your team can close more with goal management, pipeline intelligence, performance tracking and AI coaching running as the engine underneath.<br><br>Not another off-the-shelf CRM. A sales application shaped to your&nbsp;business.</p>
       <div class="hero-actions">
         <a href="https://calendly.com/goals-demo/30min?month=2026-07" rel="noopener" class="btn-hero">Book a Demo <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -1155,6 +1204,7 @@ footer{background:#f6f2e8!important;border-top:1px solid rgba(36,29,20,.08)!impo
   </div>
 <!-- INTERACTIVE DASHBOARD (replica of the Goals app) -->
 <div class="gd-stage" id="gd-stage">
+<div class="gd-nudge" id="gd-nudge" role="status"><button type="button" aria-label="Dismiss" id="gd-nudge-x">&times;</button><b id="gd-nudge-t">Like what you see?</b><p id="gd-nudge-p">Start your free trial and see Goals.com around your own team.</p><a href="https://calendly.com/goals-demo/30min?month=2026-07" rel="noopener">Start your free trial</a></div>
   <div class="gd-card" id="gd">
     <nav class="gd-rail" aria-label="Demo navigation">
       <div class="gd-logo">g</div>
@@ -10178,5 +10228,13 @@ document.addEventListener('DOMContentLoaded', function() {
 (function(){function fit(){document.querySelectorAll('.gd-mini').forEach(function(m){var c=m.firstElementChild,w=m.clientWidth;if(w)c.style.zoom=Math.min(1,w/900);});}
 fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);document.addEventListener('click',function(){setTimeout(fit,60);},true);window.addEventListener('hashchange',function(){setTimeout(fit,60);});setTimeout(fit,400);setTimeout(fit,1500);})();
 </script>
-</body>
+<script id="gd-nudge-js">(function(){var st=document.getElementById('gd-stage'),nd=document.getElementById('gd-nudge'),rail=document.getElementById('gd');if(!st||!nd||!rail)return;
+var C={bonuses:["Want bonus plans built around your team?","Set up your own incentive rules in a free trial."],contests:["Want contests that fit how you sell?","Launch your first one in a free trial."],commissions:["Commission plans, set up your way","Try it with your own rates in a free trial."],forecast:["See a forecast from your real pipeline","Start a free trial and connect your own data."],reports:["Reports built on your own numbers","Start a free trial to see yours."],marketing:["Want this shaped around your campaigns?","Start a free trial and tell us how you sell."]};
+var bg=document.createElement('div');bg.className='gd-nudge-bg';document.body.appendChild(bg);document.body.appendChild(nd);bg.onclick=function(){document.getElementById('gd-nudge-x').onclick()};document.addEventListener('keydown',function(e){if(e.key=='Escape')document.getElementById('gd-nudge-x').onclick()});
+var seen={},n=0,gen=false,dead=false,tm;try{dead=sessionStorage.getItem('gdn')=='1'}catch(e){}
+function say(t,p){document.getElementById('gd-nudge-t').textContent=t;document.getElementById('gd-nudge-p').textContent=p;nd.classList.add('show');bg.classList.add('show')}
+function close(){nd.classList.remove('show');bg.classList.remove('show')}
+document.getElementById('gd-nudge-x').onclick=function(){close();dead=true;try{sessionStorage.setItem('gdn','1')}catch(e){}};
+rail.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.gd-ri');if(!b||dead)return;var k=b.getAttribute('data-p');if(seen[k])return;seen[k]=1;n++;
+setTimeout(function(){if(C[k]&&n>=2)say(C[k][0],C[k][1]);else if(n>=3&&!gen){gen=true;say('Like what you see?','Start your free trial and see Goals.com around your own team.')}},700)})})();</script><script id="rot-js">(function(){var W=["Software shaped for you", "Goal clarity", "Commission transparency", "Pipeline momentum", "Always-on AI coaching"],box=document.getElementById("hero-rot");if(!box)return;var i=0,cur=box.firstChild;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;setInterval(function(){i=(i+1)%W.length;var n=document.createElement("span");n.className="rot-w";n.textContent=W[i];box.appendChild(n);void n.offsetWidth;cur.classList.remove("on");cur.classList.add("out");n.classList.add("on");var o=cur;cur=n;setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},700)},3200)})();</script></body>
 </html>
