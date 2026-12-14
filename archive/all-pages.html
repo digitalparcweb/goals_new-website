@@ -10452,6 +10452,50 @@ footer.fa{background:#f6f2e8!important;border-top:1px solid #e8e3d4;padding:56px
 @media(max-width:900px){.cm-hero{padding:104px 20px 40px!important}.cm-section,.cm-cta-section{padding:64px 20px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
 
+/* ═══ Fix pass 2: contrast + remaining dark surfaces ═══ */
+/* white text on every green fill */
+.pr-save-badge,.pr-cta-solid,.ins-btn,.ins-btn *,.cm-tab-btn.active,.ace-u,.cta-section .btn,.cta-section a.btn-primary{color:#fff!important}
+.ins-btn{background:#1d9e75!important;border:0!important;border-radius:12px!important;box-shadow:0 8px 24px rgba(29,158,117,.26)}
+.ins-btn:hover{background:#17896a!important}
+.ace-u{background:#1d9e75!important;color:#fff!important}
+.ace-r{background:#fff!important;color:#241d14!important;border:1px solid #e8e5dc!important}
+.ace-r *{color:inherit}
+/* crm / sales-performance closing band: cream, ink text, green button */
+.cta-section{background:#f6f2e8!important;border-top:1px solid #ece7da}
+.cta-section h2,.cta-section h3,.cta-section p{color:#241d14!important}
+.cta-section p{color:rgba(36,29,20,.7)!important}
+.cta-section a,.cta-section button{background:#1d9e75!important;color:#fff!important;border-radius:12px!important}
+.cta-section a[class*=outline],.cta-section a[class*=ghost]{background:#fff!important;color:#241d14!important;border:1px solid #d9d3c4!important}
+/* floating hero cards + mocks: white cards */
+.hero-float-card{background:rgba(255,255,255,.96)!important;border:1px solid #e8e5dc!important;box-shadow:0 18px 44px rgba(14,71,59,.14)!important;color:#241d14!important}
+.hero-float-card *{color:#241d14}
+.hero-float-card [class*=val],.hero-float-card b,.hero-float-card strong{color:#1d9e75}
+.cm-mock{background:#fff!important;border:1px solid #e8e5dc!important;border-radius:20px!important;box-shadow:0 18px 44px rgba(14,71,59,.12)!important;color:#241d14!important}
+.cm-mock *{border-color:#ece7da}
+/* insurance/franchise tabs, vs panel, dark equity section */
+.ins-tab{background:#fff!important;color:#241d14!important;border:1px solid #e8e5dc!important;border-radius:99px!important}
+.ins-tab.active,.ins-tab[aria-selected=true]{background:#1d9e75!important;color:#fff!important;border-color:#1d9e75!important}
+.ins-vs-b{background:#e3f3ec!important;color:#0e6b4f!important}
+.ins-vs-b *{color:#0e6b4f!important}
+.ins-equity{background:#f6f2e8!important}
+.ins-equity h2,.ins-equity h3,.ins-equity p,.ins-equity li,.ins-equity span,.ins-equity div{color:#241d14}
+.ins-equity [class*=val],.ins-equity em{color:#1d9e75}
 </style>
+<script id="light-text-fix">(function(){
+function num(c){var m=c.match(/[\d.]+/g);return m?m.map(Number):[0,0,0,1]}
+function lum(r,g,b){return[r,g,b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)}
+function effBg(e){var x=e;while(x&&x!==document.documentElement){var s=getComputedStyle(x);if(/url\(/.test(s.backgroundImage))return null;var m=num(s.backgroundColor);if((m[3]===undefined?1:m[3])>.5)return lum(m[0],m[1],m[2]);x=x.parentElement}return .95}
+function run(){var v=document.querySelector('.view.active');if(!v)return;
+ var els=v.querySelectorAll('*'),i,e;
+ for(i=0;i<els.length;i++){e=els[i];if(e.__lf)continue;if(!e.firstChild||e.closest('svg,img,video'))continue;
+  var has=false;for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.nodeValue.trim()){has=true;break}}
+  if(!has)continue;e.__lf=1;var cs=getComputedStyle(e),c=num(cs.color);
+  if(Math.min(c[0],c[1],c[2])<205)continue;
+  var bg=effBg(e);if(bg===null||bg<.7)continue;
+  var a=c[3]===undefined?1:c[3];e.style.setProperty('color',a<1?'rgba(36,29,20,'+Math.max(a,.72)+')':'#241d14','important');}
+}
+setInterval(run,500);window.addEventListener('hashchange',function(){setTimeout(run,150)});run();
+})();
+</script>
 </body>
 </html>
